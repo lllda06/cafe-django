@@ -1,0 +1,17 @@
+<h1>Столики</h1>
+{% for table in tables %}
+    <div>
+        <form method="get">
+            <label>Минимум мест:</label>
+            <input type="number" name="seats">
+            <button type="submit">Фильтр</button>
+        </form>
+        <img src="{{ table.image.url }}" width="100">
+        <p>Столик №{{ table.number }} ({{ table.seats }} мест)</p>
+        {% if user.is_authenticated %}
+            <a href="{% url 'create_reservation' %}">Забронировать</a>
+        {% else %}
+            <a href="{% url 'login' %}">Войдите, чтобы забронировать</a>
+        {% endif %}
+    </div>
+{% endfor %}

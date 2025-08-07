@@ -1,0 +1,10 @@
+<h1>Мои брони</h1>
+{% if reservations %}
+  <ul>
+    {% for res in reservations %}
+      <li>Столик №{{ res.table.number }} — {{ res.date }} ({{ res.hour_start }}:00–{{ res.hour_end }}:00)</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>У вас нет активных броней.</p>
+{% endif %}
