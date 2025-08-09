@@ -1,10 +1,66 @@
-<h1>Мои брони</h1>
-{% if reservations %}
-  <ul>
-    {% for res in reservations %}
-      <li>Столик №{{ res.table.number }} — {{ res.date }} ({{ res.hour_start }}:00–{{ res.hour_end }}:00)</li>
-    {% endfor %}
-  </ul>
-{% else %}
-  <p>У вас нет активных броней.</p>
-{% endif %}
+
+<style>
+  main.reservations-container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff9f4;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(255, 94, 98, 0.15);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #5a3e36;
+  }
+
+  main.reservations-container h1 {
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #ff5e62;
+  }
+
+  ul.reservations-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  ul.reservations-list li {
+    background: #ffebe6;
+    margin-bottom: 12px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border-left: 5px solid #ff5e62;
+    box-shadow: 0 2px 6px rgba(255, 94, 98, 0.2);
+    transition: background 0.3s ease;
+    cursor: default;
+  }
+
+  ul.reservations-list li:hover {
+    background: #ffd2cc;
+  }
+
+  p.no-reservations {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #b35a4a;
+    margin-top: 30px;
+  }
+</style>
+{% include 'header.html' %}
+<main class="reservations-container">
+  <h1>Мои брони</h1>
+
+  {% if reservations %}
+    <ul class="reservations-list">
+      {% for res in reservations %}
+        <li>Столик №{{ res.table.number }} — {{ res.date }} ({{ res.hour_start }}:00–{{ res.hour_end }}:00)</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="no-reservations">У вас нет активных броней.</p>
+  {% endif %}
+</main>
+
+{% include 'footer.html' %}

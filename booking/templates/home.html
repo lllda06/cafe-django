@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добро пожаловать в наше кафе!</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #fffbe6;
+            text-align: center;
+        }
+        main {
+            margin-top: 200px;
+        }
+        h1 {
+            color: #c85a54;
+        }
+        a.button {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 24px;
+            background-color: #c85a54;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        a.button:hover {
+            background-color: #a2433f;
+        }
+    </style>
+</head>
+<body>
+{% include 'header.html' %}
+<main>
+    <h1>☕ Добро пожаловать в Кафе!</h1>
+    <p>Мы рады видеть вас. Забронируйте уютный столик прямо сейчас!</p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'table_list' %}" class="button">📋 Посмотреть столики</a>
+        <a href="{% url 'my_reservations' %}" class="button">🕒 Мои брони</a>
+        <a href="{% url 'logout' %}" class="button">🚪 Выйти</a>
+    {% else %}
+        <a href="{% url 'login' %}" class="button">🔐 Войти</a>
+        <a href="{% url 'register' %}" class="button">📝 Зарегистрироваться</a>
+    {% endif %}
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

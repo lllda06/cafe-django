@@ -5,28 +5,29 @@ from django import forms
 from booking.models import Reservation
 
 
-class ReservationForm(forms.Form):
+class ReservationForm(forms.ModelForm):
+
+    def __init__(self, *args, **kwargs):
+        self.user = kwargs.pop('user', None)
+        super().__init__(*args, **kwargs)
+
     class Meta:
         model = Reservation
         fields = ['table', 'date', 'hour_start', 'hour_end']
 
-    def __init__(
-            self,
-            data: _DataT | None = None,
-            files: _FilesT | None = None,
-            auto_id: bool | str = "id_%s",
-            prefix: str | None = None,
-            initial: Mapping[str, Any] | None = None,
-            error_class: type[ErrorList] = ...,
-            label_suffix: str | None = None,
-            empty_permitted: bool = False,
-            field_order: Iterable[str] | None = None,
-            use_required_attribute: bool | None = None,
-            renderer: BaseRenderer | None = None,
-    ):
-        super().__init__(data, files, auto_id, prefix, initial, error_class, label_suffix, empty_permitted, field_order,
-                         use_required_attribute, renderer)
-        self.user = None
+        widgets = {
+            'table': forms.Select(attrs={
+                'class': 'form-select'
+            }),
+            'date': forms.DateInput(attrs={
+                'type': 'date',
+                'class': 'form-control'
+            }),
+            'time': forms.TimeInput(attrs={
+                'type': 'time',
+                'class': 'form-control'
+            }),
+        }
 
     def clean_date(self):
         date_ = self.cleaned_data['date']
@@ -41,8 +42,10 @@ class ReservationForm(forms.Form):
         end = cleaned_data.get('hour_end')
         if not all([table, date_, start, end]):
             return
-        if not (8 <= start <= 12 and 8 < end <= 18):
+        if not (8 <= start < 18 and 8 < end <= 18):
             raise forms.ValidationError('Кафе работает с 8:00 до 18:00')
+        if start >= end:
+            raise forms.ValidationError('Время начала должно быть раньше окончания!')
 
         overlap = Reservation.objects.filter(
             table=table,
@@ -52,6 +55,8 @@ class ReservationForm(forms.Form):
         )
         if overlap.exists():
             raise forms.ValidationError('Этот столик уже забронирован в это время!')
-        existing = Reservation.objects.filter(user=self.user, date=date_)
-        if existing.exists():
-            raise forms.ValidationError('Вы уже бронировали столиу на эту дату')
+        if self.user:
+            existing = Reservation.objects.filter(user=self.user, date=date_)
+            if existing.exists():
+                raise forms.ValidationError('Вы уже бронировали столик на эту дату')
+

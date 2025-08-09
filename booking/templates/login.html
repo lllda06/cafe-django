@@ -1,7 +1,82 @@
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    margin: 0;
+  }
+
+  h2 {
+    text-align: center;
+    color: #4a4a4a;
+    margin-bottom: 25px;
+  }
+
+  form {
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+
+  form p {
+    margin-bottom: 15px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    margin-bottom: 20px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #6c63ff;
+    outline: none;
+  }
+
+  .button_login {
+    width: 100%;
+    background-color: #6c63ff;
+    color: white;
+    border: none;
+    padding: 12px 0;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+ .button_login:hover {
+    background-color: #574fcf;
+  }
+
+  p {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  p a {
+    color: #6c63ff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  p a:hover {
+    text-decoration: underline;
+  }
+</style>
+{% include 'header.html' %}
 <h2>Вход</h2>
 <form method="post">
   {% csrf_token %}
   {{ form.as_p }}
-  <button type="submit">Войти</button>
+  <button type="submit" class="button_login">Войти</button>
 </form>
 <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрируйтесь</a></p>
+{% include 'footer.html' %}
